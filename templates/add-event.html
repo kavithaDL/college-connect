@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Event - College Connect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">College Connect | Admin</div>
+        <div>
+            <a href="/admin-dashboard">Dashboard</a>
+            <a href="/">Home</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Add College Event</h1>
+        <p>Enter the details of a new college event.</p>
+
+        <form action="{{ url_for('add_event') }}" method="POST">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <input type="text" name="name" placeholder="Event Name" required>
+            <br><br>
+
+            <input type="text" name="category" placeholder="Event Category" required>
+            <br><br>
+
+            <input type="date" name="date" required>
+            <br><br>
+
+            <input type="text" name="venue" placeholder="Event Venue" required>
+            <br><br>
+
+            <textarea name="description" placeholder="Event Description" rows="4" required></textarea>
+            <br><br>
+
+            <button type="submit" class="btn">Add Event</button>
+
+        </form>
+
+    </section>
+
+    <footer>
+        © 2026 College Connect
+    </footer>
+
+</body>
+</html>

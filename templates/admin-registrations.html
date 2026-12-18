@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registrations - College Connect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">College Connect</div>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn">Back to Dashboard</a>
+    </nav>
+
+    <div class="container">
+
+        <h1>Student Event Registrations</h1>
+
+        {% if registrations %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Event Name</th>
+                    <th>Student Name</th>
+                    <th>USN</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for registration in registrations %}
+                <tr>
+                    <td>{{ registration['event_name'] }}</td>
+                    <td>{{ registration['student_name'] }}</td>
+                    <td>{{ registration['usn'] }}</td>
+                    <td>{{ registration['email'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+
+        <p>No event registrations found.</p>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

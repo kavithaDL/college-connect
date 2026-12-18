@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - College Connect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="student-page">
+
+    <nav>
+        <div class="logo">College Connect</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/events">Events</a>
+            <a href="/internships">Internships</a>
+            <a href="/notifications">Notifications</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Welcome Section -->
+    <section class="hero">
+        <h1>Welcome, {{ session.get('student_name', 'Student') }}!</h1>
+        <p>Your college opportunities, all in one place.</p>
+        <p>Explore events, discover internships and stay updated.</p>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="student-profile">
+
+        <div class="profile-heading">
+            <h2>My Profile</h2>
+            <p>Your registered student details</p>
+        </div>
+
+        <div class="profile-details">
+
+            <div class="profile-item">
+                <span>Student Name</span>
+                <h3>{{ student['name'] }}</h3>
+            </div>
+
+            <div class="profile-item">
+                <span>Email Address</span>
+                <h3>{{ student['email'] }}</h3>
+            </div>
+
+            <div class="profile-item">
+                <span>USN</span>
+                <h3>{{ student['usn'] }}</h3>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats-container">
+
+        <div class="stat-box">
+            <h2>{{ event_count }}</h2>
+            <p>Total Events</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>{{ internship_count }}</h2>
+            <p>Available Internships</p>
+        </div>
+
+        <div class="stat-box">
+            <h2>{{ notification_count }}</h2>
+            <p>Total Notifications</p>
+        </div>
+
+    </section>
+
+    <!-- Dashboard Features -->
+    <section class="sections">
+
+        <div class="card">
+            <h2>College Events</h2>
+            <p>Discover upcoming college events and register online.</p>
+            <a href="{{ url_for('events') }}" class="btn">Explore Events</a>
+        </div>
+
+        <div class="card">
+            <h2>My Registrations</h2>
+            <p>View all the college events you have registered for.</p>
+            <a href="{{ url_for('my_registrations') }}" class="btn">
+                View My Registrations
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>Internships</h2>
+            <p>Find internship opportunities and improve your skills.</p>
+            <a href="{{ url_for('internships') }}" class="btn">
+                Explore Internships
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>Notifications</h2>
+            <p>Check the latest announcements and important updates.</p>
+            <a href="{{ url_for('notifications') }}" class="btn">
+                View Updates
+            </a>
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 College Connect | Student Portal
+    </footer>
+
+</body>
+</html>

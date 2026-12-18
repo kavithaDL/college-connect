@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Internship - College Connect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">College Connect | Admin</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/admin-dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Add Internship Opportunity</h1>
+        <p>Enter internship details for students.</p>
+
+        <form action="{{ url_for('add_internship') }}" method="POST">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <input type="text" name="title" placeholder="Internship Title" required>
+            <br><br>
+
+            <input type="text" name="company" placeholder="Company Name" required>
+            <br><br>
+
+            <input type="text" name="duration" placeholder="Duration (e.g. 3 Months)" required>
+            <br><br>
+
+            <input type="text" name="skills" placeholder="Required Skills" required>
+            <br><br>
+
+            <input type="text" name="stipend" placeholder="Stipend (e.g. ₹5000/month)" required>
+            <br><br>
+
+            <input type="url" name="application_link" placeholder="Application Link" required>
+            <br><br>
+
+            <textarea name="description" placeholder="Internship Description" rows="4" required></textarea>
+            <br><br>
+
+            <button type="submit" class="btn">Add Internship</button>
+        </form>
+
+    </section>
+
+    <footer>
+        © 2026 College Connect
+    </footer>
+
+</body>
+</html>

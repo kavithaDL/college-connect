@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Registrations - College Connect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="student-page">
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">College Connect</div>
+
+        <div>
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('events') }}">Events</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>My Event Registrations</h1>
+        <p>View all the college events you have registered for.</p>
+    </section>
+
+
+    <!-- Registration Details -->
+    <section class="sections">
+
+        {% if registrations %}
+
+            {% for registration in registrations %}
+
+                <div class="card">
+
+                    <h2>{{ registration['event_name'] }}</h2>
+
+                    <p><strong>Student Name:</strong>
+                        {{ registration['student_name'] }}
+                    </p>
+
+                    <p><strong>USN:</strong>
+                        {{ registration['usn'] }}
+                    </p>
+
+                    <p><strong>Email:</strong>
+                        {{ registration['email'] }}
+                    </p>
+
+                    <p><strong>Registration ID:</strong>
+                        {{ registration['id'] }}
+                    </p>
+
+                    <badge>Registration Successful</badge>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="card">
+                <h2>No Registrations Yet</h2>
+
+                <p>You have not registered for any college events.</p>
+
+                <br>
+
+                <a href="{{ url_for('events') }}" class="btn">
+                    Explore Events
+                </a>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        © 2026 College Connect | All Rights Reserved
+    </footer>
+
+</body>
+</html>

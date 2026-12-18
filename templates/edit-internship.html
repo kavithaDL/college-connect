@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Internship - College Connect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">College Connect</div>
+        <a href="{{ url_for('internships') }}">Back to Internships</a>
+    </nav>
+
+    <section class="form-container">
+
+        <h2>Edit Internship</h2>
+
+        <form method="POST">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <label>Internship Title</label>
+            <input type="text" name="title"
+                   value="{{ internship['title'] }}" required>
+
+            <label>Company Name</label>
+            <input type="text" name="company"
+                   value="{{ internship['company'] }}" required>
+
+            <label>Duration</label>
+            <input type="text" name="duration"
+                   value="{{ internship['duration'] }}" required>
+
+            <label>Required Skills</label>
+            <input type="text" name="skills"
+                   value="{{ internship['skills'] }}" required>
+
+            <label>Stipend</label>
+            <input type="text" name="stipend"
+                   value="{{ internship['stipend'] }}" required>
+
+            <label>Application Link</label>
+            <input type="url" name="application_link"
+                   value="{{ internship['application_link'] }}">
+
+            <label>Description</label>
+            <textarea name="description" required>{{ internship['description'] }}</textarea>
+
+            <button type="submit">Update Internship</button>
+
+        </form>
+
+    </section>
+
+</body>
+</html>

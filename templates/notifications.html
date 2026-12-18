@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notifications - College Connect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #263248;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 7%;
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #3157c8;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #3157c8;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 8px;
+        }
+
+        .notification-header {
+            text-align: center;
+            padding: 55px 20px 35px;
+            background: linear-gradient(135deg, #e9efff, #f7f9ff);
+        }
+
+        .notification-header h1 {
+            font-size: 36px;
+            color: #243b80;
+            margin-bottom: 12px;
+        }
+
+        .notification-header p {
+            color: #68758c;
+            font-size: 16px;
+        }
+
+        .notification-container {
+            max-width: 1050px;
+            width: 90%;
+            margin: 40px auto;
+        }
+
+        .notification-card {
+            background: white;
+            padding: 25px 30px;
+            margin-bottom: 22px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+            border-left: 5px solid #4268d5;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .notification-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+        }
+
+        .notification-card h2 {
+            color: #263f89;
+            font-size: 21px;
+            margin: 0 0 12px;
+        }
+
+        .notification-card p {
+            color: #596579;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .notification-date {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 7px 13px;
+            background: #edf2ff;
+            color: #3157c8;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-top: 18px;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            display: inline-block;
+            padding: 9px 20px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background: #2563eb;
+        }
+
+        .edit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        .empty-card {
+            text-align: center;
+            background: white;
+            padding: 55px 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        .empty-card h2 {
+            color: #263f89;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            color: #7b8495;
+            background: white;
+        }
+
+        @media (max-width: 600px) {
+            .notification-header h1 {
+                font-size: 28px;
+            }
+
+            .notification-card {
+                padding: 20px;
+            }
+
+            nav {
+                padding: 15px 5%;
+            }
+
+            .admin-actions {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">College Connect</div>
+
+        <a href="{{ url_for('admin_dashboard') if session.get('admin_logged_in') else url_for('dashboard') }}"
+           class="back-btn">
+            Back to Dashboard
+        </a>
+    </nav>
+
+    <section class="notification-header">
+        <h1>Notifications</h1>
+        <p>Stay informed. Stay connected. Never miss an opportunity.</p>
+    </section>
+
+    <main class="notification-container">
+
+        {% if notifications %}
+
+            {% for notification in notifications %}
+
+            <div class="notification-card">
+
+                <h2>{{ notification['title'] }}</h2>
+
+                <p>{{ notification['message'] }}</p>
+
+                <span class="notification-date">
+                    📅 {{ notification['date'] }}
+                </span>
+
+                {% if session.get('admin_logged_in') %}
+
+                <div class="admin-actions">
+
+                    <a href="{{ url_for('edit_notification', id=notification['id']) }}"
+                       class="edit-btn">
+                        Edit
+                    </a>
+
+                    <form action="{{ url_for('delete_notification', id=notification['id']) }}"
+                          method="POST"
+                          onsubmit="return confirm('Are you sure you want to delete this notification?');">
+
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                        <button type="submit" class="delete-btn">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-card">
+                <h2>No Notifications Yet</h2>
+                <p>There are no new updates at the moment.</p>
+                <p>Check back later for the latest college announcements!</p>
+            </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        © 2026 College Connect | All Rights Reserved
+    </footer>
+
+</body>
+</html>

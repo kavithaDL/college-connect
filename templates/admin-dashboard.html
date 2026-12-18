@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard - College Connect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-page">
+
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="logo">College Connect | Admin</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="{{ url_for('admin_logout') }}" class="btn">Logout</a>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Admin Dashboard</h1>
+        <p>Manage college events, internships and student updates.</p>
+    </section>
+<!-- Dashboard Statistics -->
+<section class="stats-container">
+
+    <div class="stat-box">
+        <h2>{{ event_count }}</h2>
+        <p>Total Events</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>{{ internship_count }}</h2>
+        <p>Total Internships</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>{{ registration_count }}</h2>
+        <p>Student Registrations</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>{{ notification_count }}</h2>
+        <p>Total Notifications</p>
+    </div>
+
+</section>
+
+    <!-- Dashboard Cards -->
+    <section class="sections">
+
+        <!-- Manage Events -->
+        <div class="card">
+
+            <h2>Manage Events</h2>
+
+            <p>Add and manage upcoming college events.</p>
+
+            <a href="{{ url_for('add_event') }}" class="btn">
+                Add Event
+            </a>
+
+            <br><br>
+
+<a href="{{ url_for('events') }}" class="btn">
+    View / Edit Events
+</a>
+
+        </div>
+
+
+        <!-- Manage Internships -->
+        <div class="card">
+
+            <h2>Manage Internships</h2>
+
+            <p>Add and manage internship opportunities.</p>
+
+            <a href="{{ url_for('add_internship') }}" class="btn">
+                Add Internship
+            </a>
+
+        </div>
+
+
+        <!-- Student Registrations -->
+        <div class="card">
+
+            <h2>Student Registrations</h2>
+
+            <p>View students registered for college events.</p>
+
+            <a href="{{ url_for('admin_registrations') }}" class="btn">
+                View Registrations
+            </a>
+
+        </div>
+
+
+        <!-- Notifications -->
+        <div class="card">
+
+            <h2>Notifications</h2>
+
+            <p>Add and manage student notifications.</p>
+
+            <div class="notification-count">
+
+                <h2>{{ notification_count }}</h2>
+
+                <p>Total Notifications Published</p>
+
+            </div>
+
+            <a href="{{ url_for('add_notification') }}" class="btn">
+                Add Notification
+            </a>
+
+            <a href="{{ url_for('notifications') }}" class="btn">
+                View Notifications
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+        © 2026 College Connect | All Rights Reserved
+    </footer>
+
+</body>
+</html>
