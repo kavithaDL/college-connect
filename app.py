@@ -16,6 +16,8 @@ app.secret_key = os.environ.get(
 )
 
 csrf = CSRFProtect(app)
+# Create database tables when the application starts
+create_tables()
 
 
 # Home page
