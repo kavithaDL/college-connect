@@ -174,8 +174,8 @@ def admin_login():
         username = request.form.get('username')
         password = request.form.get('password')
 
-        admin_username = os.environ.get("ADMIN_USERNAME", "admin")
-        admin_password = os.environ.get("ADMIN_PASSWORD", "admin123")
+        admin_username = os.environ.get("ADMIN_USERNAME")
+        admin_password = os.environ.get("ADMIN_PASSWORD")
 
         if username == admin_username and password == admin_password:
             session.clear()
