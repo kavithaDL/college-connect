@@ -4,12 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>College Connect</title>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
 
+    <!-- Navigation Bar -->
     <nav>
         <div class="logo">College Connect</div>
 
@@ -17,18 +19,24 @@
             <a href="/">Home</a>
             <a href="/events">Events</a>
             <a href="/internships">Internships</a>
-            <a href="/login">Login</a>
+            <a href="/login">Student Login</a>
+            <a href="/admin-login">Admin Login</a>
         </div>
     </nav>
 
+    <!-- Hero Section -->
     <section class="hero">
         <h1>Welcome to College Connect</h1>
 
-        <p>Discover college events, explore internships and never miss an opportunity.</p>
+        <p>
+            Discover college events, explore internships
+            and never miss an opportunity.
+        </p>
 
         <a href="/register" class="btn">Get Started</a>
     </section>
 
+    <!-- Main Sections -->
     <section class="sections">
 
         <div class="card">
@@ -48,10 +56,10 @@
 
     </section>
 
+    <!-- Footer -->
     <footer>
         © 2026 College Connect. All rights reserved.
     </footer>
 
 </body>
 </html>
-
